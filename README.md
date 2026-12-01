@@ -137,8 +137,8 @@ No tool changes or deletes existing data. Run tools return a `runId` right away;
 
 ## Pricing
 
-Right Suite needs a plan: Starter $4.99/month (15 credits), Growth $9.99/month (50 credits) or
-Scale $19.99/month (150 credits). Each run costs 1 to 3 credits, set by its depth.
+Right Suite is pay as you go. Credit bundles start at $5 (5, 12 or 25 credits), with no
+subscription. Each run costs 1 to 3 credits, set by its depth. Your first test is free.
 
 ## How it works and privacy
 
