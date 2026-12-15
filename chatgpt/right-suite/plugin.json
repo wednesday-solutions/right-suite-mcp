@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "right-suite",
-  "version": "1.0.5",
-  "description": "Run your price, landing page, cold email or ad past a panel of 50 to 150 simulated buyers on Right Suite's servers. Every buyer reacts separately and the results are counted: how many would pay and at what range, where readers stopped believing, how many would reply. Reports are saved to your Right Suite account.",
+  "version": "1.0.6",
+  "description": "Test your price, landing page, cold email, ads and positioning on a panel of simulated buyers before you launch.",
   "author": {
     "name": "Wednesday Solutions",
     "email": "support@rightsuite.co",
@@ -27,7 +27,7 @@
       "interface": {
         "displayName": "Right Suite",
         "shortDescription": "Launch tests on buyer panels",
-        "longDescription": "Right Suite runs your price, landing page, cold email, ad or positioning past a panel of 50 to 150 simulated buyers before real buyers see it.\n\nDescribe your offer and who it's for. Right Suite builds the panel on its own servers: each buyer has their own role, company and situation, and each one reacts to your offer separately. A run takes 10 to 20 minutes, and you can watch the buyers' reactions come in live in the chat.\n\nThe report is counted across the whole panel: how many buyers said they'd pay your price and the range they'd accept, the objections that came up most with real quotes, where readers of your landing page stopped believing, how many would reply to your cold email, which audience segment buys first, and which channel reaches them. Then the changes to make.\n\nEvery run is saved to your Right Suite account with the full buyer-by-buyer breakdown, so you can open it later, share it with your team, and rerun after a change to see if the numbers moved.",
+        "longDescription": "Find out if buyers will pay before you spend weeks or ad money finding out. Paste your price, landing page, cold email, ad or competitor list into the chat, and Right Suite runs it past 50 to 150 simulated buyers modelled on your audience. In about 10 to 20 minutes you get a verdict, the objections that came up most, and the changes to make.\n\nSeven tools cover the calls founders get wrong most often:\n- Price: would they pay this, and what range fits\n- Landing page and marketing copy: where readers get lost or leave\n- Audience: which segment buys first\n- Positioning: why buyers pick you or a competitor\n- Channel: where your buyers actually pay attention\n- Cold email and DMs: reply or delete\n- Ads: scroll past or click\n\nEach run happens on Right Suite's servers: every buyer on the panel has their own role, company and situation and reacts separately, and the results are counted across the whole panel, so you see how many said yes, not one opinion. You can watch the reactions come in live in the chat.\n\nAsk \"is $29 the right price for my template pack?\" or \"roast my landing page hero\", and ChatGPT starts a run and brings back the report when it is ready. Reports stay on your Right Suite dashboard, so you can reopen them later, share them and rerun after a change.",
         "developerName": "Wednesday Solutions",
         "category": "Business & Operations",
         "capabilities": [
