@@ -3,12 +3,14 @@
   "mcpServers": {
     "right-suite": {
       "type": "streamable-http",
-      "url": "https://www.rightsuite.co/api/mcp",
+      "url": "https://www.rightsuite.co/api/mcp/chatgpt",
       "extensions": {
         "com.openai": {
           "auth": {
             "type": "oauth",
-            "client": { "mode": "dcr" }
+            "client": {
+              "mode": "dcr"
+            }
           }
         }
       }

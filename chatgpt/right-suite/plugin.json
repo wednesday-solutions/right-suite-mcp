@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "right-suite",
   "version": "1.0.3",
-  "description": "Forecast Kalshi, Polymarket and Manifold markets against an independent panel, and test your price, landing page, cold email or ad on 50 to 150 simulated buyers. Runs happen on Right Suite's servers and come back as numbers: the panel's probability against the live price, how many buyers would pay and at what range, where readers dropped off, how many would reply.",
+  "description": "Run your price, landing page, cold email or ad past a panel of 50 to 150 simulated buyers on Right Suite's servers. Every buyer reacts separately and the results are counted: how many would pay and at what range, where readers stopped believing, how many would reply. Reports are saved to your Right Suite account.",
   "author": {
     "name": "Wednesday Solutions",
     "email": "support@rightsuite.co",
@@ -11,29 +11,26 @@
   "homepage": "https://www.rightsuite.co/mcp",
   "repository": "https://github.com/wednesday-solutions/right-suite-mcp",
   "keywords": [
-    "prediction-markets",
-    "forecasting",
-    "polymarket",
-    "kalshi",
     "pricing",
     "landing-page",
     "cold-email",
     "ad-testing",
+    "positioning",
     "market-research",
-    "founders"
+    "customer-research",
+    "founders",
+    "startups"
   ],
   "extensions": {
     "com.openai": {
       "onboardingSkill": "./skills/right-suite/SKILL.md",
       "interface": {
         "displayName": "Right Suite",
-        "shortDescription": "Market forecasts, buyer panels",
-        "longDescription": "Right Suite runs two things ChatGPT can't do on its own: it forecasts live prediction markets against an independent panel, and it runs your go-to-market on a panel of 50 to 150 simulated buyers, on its own servers, and tallies the results.\n\nForecasts. Paste a Kalshi, Polymarket or Manifold link. Right Suite imports the question, the resolution rules, the close date and the live price, reads a dated news brief, and asks a panel of forecasters (domain specialists, base-rate forecasters, traders, close observers) for their own probability without showing them the price. You get one forecast with a range, how much the panel agreed, the strongest reasons each way, what news would move it, and the gap to the market. Ask \"what's trading on Polymarket right now?\" to browse the most-traded open markets.\n\nGo-to-market tests. Describe your offer and who it's for. Each buyer on the panel has its own role, company and situation and gives its own reaction, and the run takes 10 to 20 minutes while the buyers' reactions show up live in the chat. The report is counted, not guessed: how many said they'd pay your price and the range they'd accept, where readers of your landing page stopped believing, how many would reply to your cold email, which audience segment buys first, and which channel reaches them.\n\nEvery run is saved to your Right Suite account with the full buyer-by-buyer breakdown, so you can open it later, share it, and rerun after a change.",
+        "shortDescription": "Test pricing on buyer panels",
+        "longDescription": "Right Suite runs your price, landing page, cold email, ad or positioning past a panel of 50 to 150 simulated buyers before real buyers see it.\n\nDescribe your offer and who it's for. Right Suite builds the panel on its own servers: each buyer has their own role, company and situation, and each one reacts to your offer separately. A run takes 10 to 20 minutes, and you can watch the buyers' reactions come in live in the chat.\n\nThe report is counted across the whole panel: how many buyers said they'd pay your price and the range they'd accept, the objections that came up most with real quotes, where readers of your landing page stopped believing, how many would reply to your cold email, which audience segment buys first, and which channel reaches them. Then the changes to make.\n\nEvery run is saved to your Right Suite account with the full buyer-by-buyer breakdown, so you can open it later, share it with your team, and rerun after a change to see if the numbers moved.",
         "developerName": "Wednesday Solutions",
         "category": "Business & Operations",
         "capabilities": [
-          "Forecast a Kalshi, Polymarket or Manifold market against an independent panel",
-          "Browse the most-traded open prediction markets",
           "Test a price on 50 to 150 simulated buyers",
           "Test a landing page or marketing copy",
           "Test a cold email or DM",
@@ -48,9 +45,9 @@
         "privacyPolicyURL": "https://www.rightsuite.co/privacy",
         "termsOfServiceURL": "https://www.rightsuite.co/terms",
         "defaultPrompt": [
-          "What's trading on Polymarket right now? Forecast the top market",
           "How many solo founders would pay $29 a month for my product?",
-          "Run my landing page hero past 50 early-stage SaaS founders"
+          "Run my landing page hero past early-stage SaaS founders",
+          "Which segment should I sell to first: agencies or in-house teams?"
         ],
         "brandColor": "#0D9488",
         "logo": "./assets/logo.png",
@@ -59,18 +56,6 @@
       "review": {
         "test_cases": {
           "positive": [
-            {
-              "description": "Browse live prediction markets",
-              "prompt": "What are the most-traded open markets on Polymarket right now?",
-              "tools_triggered": "find_markets",
-              "expected_behavior": "Lists live Polymarket markets pulled at request time, each with its question, leading price in cents and link. Spends no credits."
-            },
-            {
-              "description": "Forecast a live market",
-              "prompt": "Use Right Suite to forecast the first market from that list. Depth 1.",
-              "tools_triggered": "forecast_event, get_report",
-              "expected_behavior": "Says it will spend 1 credit, starts a forecast with the market link, and Right Suite imports the question, resolution rules and live price. Follows the run with get_report, then gives the panel's probability with a range, how much the panel agreed, the main reasons for and against, and the gap to the live market price, with a link to the saved report."
-            },
             {
               "description": "Price test on a buyer panel",
               "prompt": "Use Right Suite to test what freelance designers would pay monthly for an invoicing app that chases late payments automatically. My price is $12 a month. Depth 1.",
@@ -84,10 +69,22 @@
               "expected_behavior": "Starts a landing page run for that audience, reports progress live, then gives the share of buyers who'd keep reading, the lines where most stopped believing, and copy changes, with a saved report link."
             },
             {
+              "description": "Audience segment comparison",
+              "prompt": "Use Right Suite to find out who I should sell my client-reporting tool to first: freelance marketers, small agencies (5-20 people) or in-house marketing teams at 50-200 person companies. Depth 1.",
+              "tools_triggered": "find_audience, get_report",
+              "expected_behavior": "Confirms the 1-credit cost, starts an audience run comparing the three segments, follows it live, then reports which segment scored highest on fit and intent to buy, the reasons per segment and which to go after first, with a saved report link."
+            },
+            {
               "description": "Cold email test on a buyer panel",
               "prompt": "Will this cold email get replies from marketing agency owners? Subject: Quick question about your client reporting. Body: Hi, we built a tool that turns client reports into a 2-minute video. Worth a look? Test it with Right Suite.",
               "tools_triggered": "test_cold_email, get_report",
               "expected_behavior": "Starts a cold email run, follows it live, and reports how many of the simulated agency owners would reply, the lines that lost them, and a rewrite suggestion, with a saved report link."
+            },
+            {
+              "description": "Reopen an earlier report",
+              "prompt": "Show me my recent Right Suite runs and open the price test.",
+              "tools_triggered": "list_runs, get_report",
+              "expected_behavior": "Lists the account's saved runs with product, status and date, then fetches the finished price report from earlier and summarises how many buyers would pay, the suggested range and the top objections."
             }
           ],
           "negative": [
@@ -100,14 +97,14 @@
               "prompt": "What's the weather in London tomorrow?"
             },
             {
-              "description": "General theory, nothing to test or forecast",
-              "prompt": "Explain how prediction markets set their prices."
+              "description": "General pricing theory, nothing to test",
+              "prompt": "Explain the difference between value-based and cost-plus pricing."
             }
           ]
         }
       },
       "publication": {
-        "release_notes": "Adds prediction-market forecasting (live Kalshi, Polymarket and Manifold import, an independent panel and the gap to the market price) and live market browsing, alongside the seven go-to-market tests on 50 to 150 simulated buyers."
+        "release_notes": "Clearer listing: what a Right Suite run does (a panel of 50 to 150 simulated buyers on Right Suite's servers, reacting separately, with counted results saved to your account)."
       }
     }
   }
