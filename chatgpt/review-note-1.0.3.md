@@ -5,6 +5,6 @@ What Right Suite adds beyond ChatGPT's built-in capabilities: each run is a serv
 Changes since 1.0.2:
 - Listing rewritten to say exactly what a run does and what comes back.
 - Test cases now cover a price test, a landing page test, an audience comparison, a cold email test and reopening a saved report.
-- The plugin now uses a dedicated endpoint, https://www.rightsuite.co/api/mcp/chatgpt. It exposes only the go-to-market tools: no prediction-market tools, and no credit packs, prices or checkout links in any tool result (guideline 5.1).
+- ChatGPT connections to https://www.rightsuite.co/api/mcp now get the go-to-market tools: no prediction-market tools, and no credit packs, prices or checkout links in any tool result (guideline 5.1).
 
-The reviewer account has credits for every test case. Tool definitions show as changed because the ChatGPT endpoint has a smaller tool set than the earlier scan.
+The reviewer account has credits for every test case. Tool definitions changed since the earlier scan because ChatGPT now gets a smaller tool set.
