@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "right-suite",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Run your price, landing page, cold email or ad past a panel of 50 to 150 simulated buyers on Right Suite's servers. Every buyer reacts separately and the results are counted: how many would pay and at what range, where readers stopped believing, how many would reply. Reports are saved to your Right Suite account.",
   "author": {
     "name": "Wednesday Solutions",
