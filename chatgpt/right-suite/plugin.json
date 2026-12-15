@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "right-suite",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "Run your price, landing page, cold email or ad past a panel of 50 to 150 simulated buyers on Right Suite's servers. Every buyer reacts separately and the results are counted: how many would pay and at what range, where readers stopped believing, how many would reply. Reports are saved to your Right Suite account.",
   "author": {
     "name": "Wednesday Solutions",
@@ -26,7 +26,7 @@
       "onboardingSkill": "./skills/right-suite/SKILL.md",
       "interface": {
         "displayName": "Right Suite",
-        "shortDescription": "Test pricing on buyer panels",
+        "shortDescription": "Launch tests on buyer panels",
         "longDescription": "Right Suite runs your price, landing page, cold email, ad or positioning past a panel of 50 to 150 simulated buyers before real buyers see it.\n\nDescribe your offer and who it's for. Right Suite builds the panel on its own servers: each buyer has their own role, company and situation, and each one reacts to your offer separately. A run takes 10 to 20 minutes, and you can watch the buyers' reactions come in live in the chat.\n\nThe report is counted across the whole panel: how many buyers said they'd pay your price and the range they'd accept, the objections that came up most with real quotes, where readers of your landing page stopped believing, how many would reply to your cold email, which audience segment buys first, and which channel reaches them. Then the changes to make.\n\nEvery run is saved to your Right Suite account with the full buyer-by-buyer breakdown, so you can open it later, share it with your team, and rerun after a change to see if the numbers moved.",
         "developerName": "Wednesday Solutions",
         "category": "Business & Operations",
